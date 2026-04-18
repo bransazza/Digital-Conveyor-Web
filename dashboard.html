@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAGO-IOT Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dashboard">
+    <div class="container">
+        
+        <header class="dashboard-header">
+            <div class="header-text">
+                <h1>DAGO-IoT </h1>
+                <p><span id="date-now">Memuat Tanggal...</span> &bull; <span id="current-time">00:00:00</span></p>
+            </div>
+            <div class="system-metrics">
+                <div class="metric-item">
+                    <small>Database</small>
+                    <strong class="text-green">Live</strong>
+                </div>
+                <div class="system-status online">
+                    <span class="dot"></span> SYSTEM ONLINE
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="left-column">
+                <div class="dashboard-grid">
+                    <div class="dash-box anorganik">
+                        <div class="box-header"><span>♻ ANORGANIK</span></div>
+                        <h1 id="anorganik">0</h1>
+                        <div class="progress-bar"><div class="fill"></div></div>
+                    </div>
+                    <div class="dash-box organik">
+                        <div class="box-header"><span>🌱 ORGANIK</span></div>
+                        <h1 id="organik">0</h1>
+                        <div class="progress-bar"><div class="fill"></div></div>
+                    </div>
+                    <div class="dash-box b3">
+                        <div class="box-header"><span>☣ B3</span></div>
+                        <h1 id="b3">0</h1>
+                        <div class="progress-bar"><div class="fill"></div></div>
+                    </div>
+                </div>
+
+                <div class="control-grid">
+                    <div class="dash-box control-btn" id="conveyorBtn">
+                        <div class="icon">⚙️</div>
+                        <div class="control-info">
+                            <small>Conveyor Motor</small>
+                            <h3 id="conveyorStatus">OFF</h3>
+                        </div>
+                    </div>
+
+                    <div class="dash-box control-btn" id="lampBtn">
+                        <div class="icon">💡</div>
+                        <div class="control-info">
+                            <small>Lampu</small>
+                            <h3 id="lampStatus">OFF</h3>
+                        </div>
+                    </div>
+
+                    <div class="dash-box slider-box">
+                        <div class="slider-header">
+                            <span>⚡ SPEED CONTROL</span>
+                            <span id="speedValue">0</span>
+                        </div>
+                        <input type="range" id="speedSlider" min="0" max="255" value="0" class="slider">
+                    </div>
+                </div>
+            </section>
+
+            <section class="right-column">
+                <div class="card chart-card">
+                    <h3>📊 Grafik</h3>
+                    <div class="canvas-container">
+                        <canvas id="wasteChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card camera-card">
+                    <div class="camera-header">
+                        <h3>🌐 Live Stream</h3>
+                        <div class="badge">XIAO ESP32-S3</div>
+                    </div>
+                    <div class="camera-container">
+                        <img id="camera-stream" src="http://10.97.185.113:81/stream">
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

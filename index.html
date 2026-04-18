@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAGO-IOT | Secure Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="login-page">
+
+    <div class="login-container">
+        <div class="login-glow"></div>
+
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo-wrapper">
+                    <span class="logo-icon">♻</span>
+                </div>
+                <h1>DAGO-IOT</h1>
+                <p class="subtitle">Smart Waste Conveyor System</p>
+            </div>
+
+            <div class="form-group">
+                <div class="input-group">
+                    <label for="email">Email Access</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">✉</span>
+                        <input type="email" id="email" placeholder="name@company.com" required>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">Security Key</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <div id="error-msg" class="error-text"></div> 
+
+                <button id="loginBtn" class="primary-btn">
+                    <span id="btnText">Authorized Sign In</span>
+                    <div id="loader" class="loader hidden"></div>
+                </button>
+            </div>
+            
+            <p class="footer-text">© Kelompok T &bull; Dago IOT</p>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
